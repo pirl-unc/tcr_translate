@@ -198,10 +198,3 @@ class TestpMHC:
         assert "Ref2" in tcr.references
         assert "Ref3" in tcr.references
         assert len(tcr.references)==3
-            
-    def test_get_references(self):
-        # Test get_references method
-        tcr = TCR(cdr3b='cASsIRSsYEqYF', trbv='TRBV19*1', trbj='TRBJ2-07*1',
-                  cdr3a="CATGLTGGGNKLTF", trav="TRAV17*1", traj="TRAJ10*1",
-                  reference="Ref1")
-        assert tcr.get_references() == {"Ref1"}

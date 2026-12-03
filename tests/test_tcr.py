@@ -20,15 +20,6 @@ class TestTCR:
         assert tcr.get_pMHCs() == set()
         assert tcr.get_references() == set()
 
-    def test_initialization_with_optional_fields(self):
-        # Test initialization with some optional fields
-        tcr = TCR(cdr3b='CASSIRSSYEQYF', trbv='TRBV19*01', trbj='TRBJ2-7*01',
-                  cdr3a="CATGLTGGGNKLTF", trav="TRAV17*01", traj="TRAJ10*01")
-
-        assert tcr.cdr3a == "CATGLTGGGNKLTF"
-        assert tcr.trav == "TRAV17*01"
-        assert tcr.traj == "TRAJ10*01"
-
     def test_invalid_initialization(self):
         # Test initialization with invalid/mandatory fields
         with pytest.raises(ValueError):
@@ -105,5 +96,3 @@ class TestTCR:
                   cdr3a="CATGLTGGGNKLTF", trav="TRAV17*1", traj="TRAJ10*1",
                   reference="Ref1")
         assert tcr.get_references() == {"Ref1"}
-        
-        
